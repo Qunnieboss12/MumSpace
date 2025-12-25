@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MumSpace - Honest Answers for Young Mums</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+        }
+        .chat-bubble {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .premium-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .lock-icon {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-purple-700">MumSpace 💜</h1>
+                    <p class="text-sm text-gray-600">Honest answers for first-time mums</p>
+                </div>
+                <div id="premiumStatus" class="premium-badge text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    🔒 Premium
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-4xl mx-auto px-4 py-8 text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">You're not alone, mum 💕</h2>
+        <p class="text-lg text-gray-600 mb-6">Real answers from Esther, a 23-year-old mum of 2 who gets it. No judgment, just honest support.</p>
+        <button onclick="openChat()" class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition">
+            💬 Chat with Esther
+        </button>
+    </section>
+
+    <!-- Section Tabs -->
+    <section class="max-w-4xl mx-auto px-4 mb-6">
+        <div class="flex overflow-x-auto space-x-2 pb-2">
+            <button onclick="showSection('newborn')" class="section-tab active bg-purple-100 text-purple-700 px-4 py-2 rounded-full whitespace-nowrap font-medium">👶 Newborn Care</button>
+            <button onclick="showSection('feeding')" class="section-tab bg-gray-100 text-gray-700 px-4 py-2 rounded-full whitespace-nowrap font-medium">🍼 Feeding & Sleep</button>
+            <button onclick="showSection('emotional')" class="section-tab bg-gray-100 text-gray-700 px-4 py-2 rounded-full whitespace-nowrap font-medium">💭 Emotional Struggles</button>
+            <button onclick="showSection('body')" class="section-tab bg-gray-100 text-gray-700 px-4 py-2 rounded-full whitespace-nowrap font-medium">🌸 Body Changes</button>
+            <button onclick="showSection('relationships')" class="section-tab bg-gray-100 text-gray-700 px-4 py-2 rounded-full whitespace-nowrap font-medium">💑 Relationships</button>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="max-w-4xl mx-auto px-4 pb-20">
+        <!-- Newborn Care Section -->
+        <div id="newborn" class="section-content">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Is it normal that my baby cries all the time?"</h3>
+                <p class="text-gray-600 mb-4">Oh love, yes. I remember thinking something was wrong with my firstborn because she cried for what felt like 24/7. Turns out, it's their only way to communicate...</p>
+                <button onclick="openQuestionModal('newborn1')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Why does my baby's poop look like mustard seeds?"</h3>
+                <p class="text-gray-600 mb-4">I freaked out too! Those weird yellow seedy poops are totally normal for breastfed babies. It's just undigested milk...</p>
+                <button onclick="openQuestionModal('newborn2')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"How do I cut my baby's nails without being terrified?"</h3>
+                <p class="text-gray-600 mb-4">I waited 3 weeks because I was so scared! Pro tip: do it while they're sleeping, use baby clippers, and don't worry if you nick them once...</p>
+                <button onclick="openQuestionModal('newborn3')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Is my baby's umbilical cord stump supposed to smell?"</h3>
+                <p class="text-gray-600 mb-4">A slight smell is normal as it dries and falls off, but a foul odor could mean infection. Keep it clean and dry...</p>
+                <button onclick="openQuestionModal('newborn4')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Why is my baby's head shaped weird after birth?"</h3>
+                <p class="text-gray-600 mb-4">That conehead look is totally normal! Babies' skulls are soft and mold during birth. It rounds out in a few weeks...</p>
+                <button onclick="openQuestionModal('newborn5')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+        </div>
+
+        <!-- Feeding & Sleep Section -->
+        <div id="feeding" class="section-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I'm not producing enough milk - does this mean I'm failing?"</h3>
+                <p class="text-gray-600 mb-4">Oh darling, I felt this so deeply. With my first, I barely produced 2oz per session. The guilt ate me alive. But here's the truth...</p>
+                <button onclick="openQuestionModal('feeding1')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My nipples are cracked and bleeding - help!"</h3>
+                <p class="text-gray-600 mb-4">I remember crying every time my baby latched. The pain was excruciating. But cracked nipples are common and healable...</p>
+                <button onclick="openQuestionModal('feeding2')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Baby won't latch properly - what am I doing wrong?"</h3>
+                <p class="text-gray-600 mb-4">You're not doing anything wrong, love. Latching is a learning process for both of you. My first took 2 weeks to figure it out...</p>
+                <button onclick="openQuestionModal('feeding3')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Will I ever sleep more than 2 hours again?"</h3>
+                <p class="text-gray-600 mb-4">I asked myself this every single night. The exhaustion is brutal. But yes, you will sleep again. Here's how I survived...</p>
+                <button onclick="openQuestionModal('feeding4')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Is it okay to give formula if breastfeeding isn't working?"</h3>
+                <p class="text-gray-600 mb-4">Absolutely YES. Fed is best, always. I combo-fed both my babies and they're thriving. Don't let anyone shame you...</p>
+                <button onclick="openQuestionModal('feeding5')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"How do I know if baby is getting enough milk?"</h3>
+                <p class="text-gray-600 mb-4">I obsessed over this. Count diapers, watch for swallowing sounds, and trust wet diapers. Here's what to look for...</p>
+                <button onclick="openQuestionModal('feeding6')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My baby cluster feeds all evening - is this normal?"</h3>
+                <p class="text-gray-600 mb-4">Completely normal! Cluster feeding is nature's way of boosting your supply. Exhausting but temporary...</p>
+                <button onclick="openQuestionModal('feeding7')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"When can I sleep train my baby?"</h3>
+                <p class="text-gray-600 mb-4">Most experts say 4-6 months, but trust your gut. I waited until 7 months because I wasn't ready...</p>
+                <button onclick="openQuestionModal('feeding8')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Why does my baby wake up every 45 minutes?"</h3>
+                <p class="text-gray-600 mb-4">Sleep cycles! Babies transition every 45-50 minutes. They need help learning to connect cycles...</p>
+                <button onclick="openQuestionModal('feeding9')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Is it safe to co-sleep?"</h3>
+                <p class="text-gray-600 mb-4">This is controversial, but many mums do it safely. Follow safe sleep 7 if you choose to...</p>
+                <button onclick="openQuestionModal('feeding10')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+        </div>
+
+        <!-- Emotional Struggles Section -->
+        <div id="emotional" class="section-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Nobody checks on me anymore - does anyone care about me?"</h3>
+                <p class="text-gray-600 mb-4">I felt completely invisible after my first. Everyone wanted baby cuddles, but I was drowning. You're not selfish for feeling this...</p>
+                <button onclick="openQuestionModal('emotional1')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I cry for no reason - am I going crazy?"</h3>
+                <p class="text-gray-600 mb-4">Those postpartum hormones are NO JOKE. I cried because my toast was too brown. It's normal, but watch for signs...</p>
+                <button onclick="openQuestionModal('emotional2')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I feel like I'm failing at everything"</h3>
+                <p class="text-gray-600 mb-4">That voice in your head is lying. You're keeping a tiny human alive while running on no sleep. That's not failure, that's superhero level...</p>
+                <button onclick="openQuestionModal('emotional3')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I miss my old life and feel guilty about it"</h3>
+                <p class="text-gray-600 mb-4">Completely normal. I missed sleeping in, my body, my freedom. Missing your old life doesn't mean you love your baby any less...</p>
+                <button onclick="openQuestionModal('emotional4')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I'm scared to be alone with my baby"</h3>
+                <p class="text-gray-600 mb-4">This is so common but nobody talks about it. The responsibility feels overwhelming. Start small and build confidence...</p>
+                <button onclick="openQuestionModal('emotional5')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"When does the mom guilt end?"</h3>
+                <p class="text-gray-600 mb-4">Spoiler: it never fully goes away, but it gets quieter. I still feel guilty about screen time, but I've learned to manage it...</p>
+                <button onclick="openQuestionModal('emotional6')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I don't feel that instant bond everyone talks about"</h3>
+                <p class="text-gray-600 mb-4">Took me 6 weeks to feel that "mum love." It's okay if it doesn't hit you immediately. Bonding is a process, not a moment...</p>
+                <button onclick="openQuestionModal('emotional7')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I'm having scary thoughts about harm coming to baby"</h3>
+                <p class="text-gray-600 mb-4">Intrusive thoughts are common with anxiety. Having the thought doesn't mean you'll act on it. But please tell your doctor...</p>
+                <button onclick="openQuestionModal('emotional8')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I feel rage sometimes and it scares me"</h3>
+                <p class="text-gray-600 mb-4">Postpartum rage is real. The hormone crash, sleep deprivation, and identity shift can create intense anger. You're not a monster...</p>
+                <button onclick="openQuestionModal('emotional9')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I feel so lonely even when I'm not alone"</h3>
+                <p class="text-gray-600 mb-4">Motherhood can be incredibly isolating. I felt lonely surrounded by people who didn't understand. Find your mum tribe...</p>
+                <button onclick="openQuestionModal('emotional10')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+        </div>
+
+        <!-- Body Changes Section -->
+        <div id="body" class="section-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I look fat and disgusting - will I ever feel attractive again?"</h3>
+                <p class="text-gray-600 mb-4">Oh love, I stood in the mirror and cried for weeks. My body felt alien. But your body just performed a miracle. It needs time...</p>
+                <button onclick="openQuestionModal('body1')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My belly still looks pregnant 3 months later"</h3>
+                <p class="text-gray-600 mb-4">Completely normal! Your uterus takes 6-8 weeks to shrink. The remaining belly is stretched skin and muscles. It takes time...</p>
+                <button onclick="openQuestionModal('body2')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"Will my stretch marks ever fade?"</h3>
+                <p class="text-gray-600 mb-4">They'll fade from purple to silver over 6-12 months. I hated mine at first, but now I see them as my warrior stripes...</p>
+                <button onclick="openQuestionModal('body3')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My breasts are sagging and look deflated"</h3>
+                <p class="text-gray-600 mb-4">Pregnancy and breastfeeding change breast tissue. It's normal. Good bras help, and remember they fed your baby...</p>
+                <button onclick="openQuestionModal('body4')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I'm leaking from everywhere - breasts, bladder, emotions!"</h3>
+                <p class="text-gray-600 mb-4">Welcome to motherhood! Leaking is totally normal. Your pelvic floor is weak, your milk is regulating, and hormones are wild...</p>
+                <button onclick="openQuestionModal('body5')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I smell bad no matter how much I shower"</h3>
+                <p class="text-gray-600 mb-4">Postpartum body odor is real! Hormones, sweat, milk leaks, and exhaustion create a unique "mum musk." It gets better...</p>
+                <button onclick="openQuestionModal('body6')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My hair is falling out in clumps"</h3>
+                <p class="text-gray-600 mb-4">Postpartum hair loss peaks around 3-4 months. It's hormonal and temporary. I clogged the shower drain weekly...</p>
+                <button onclick="openQuestionModal('body7')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I look like a mess and can't find time to shower"</h3>
+                <p class="text-gray-600 mb-4">Dry shampoo and baby wipes are your new best friends. Looking "put together" is overrated. Survival mode is valid...</p>
+                <button onclick="openQuestionModal('body8')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My vagina feels different after birth"</h3>
+                <p class="text-gray-600 mb-4">It will feel different. Tearing, stretching, and hormones change things. Pelvic floor exercises help tremendously...</p>
+                <button onclick="openQuestionModal('body9')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I have hemorrhoids the size of grapes"</h3>
+                <p class="text-gray-600 mb-4">Pregnancy and pushing can cause painful hemorrhoids. Witch hazel pads, sitz baths, and time help. I feel your pain literally...</p>
+                <button onclick="openQuestionModal('body10')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+        </div>
+
+        <!-- Relationships Section -->
+        <div id="relationships" class="section-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My partner wants sex but I'm not ready"</h3>
+                <p class="text-gray-600 mb-4">You don't owe anyone your body, ever. I made this mistake and it created resentment. Communicate your needs clearly...</p>
+                <button onclick="openQuestionModal('relationships1')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"We fight constantly since the baby arrived"</h3>
+                <p class="text-gray-600 mb-4">Sleep deprivation, new responsibilities, and identity shifts strain relationships. It's normal but needs addressing...</p>
+                <button onclick="openQuestionModal('relationships2')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I'm a single mum and feel completely overwhelmed"</h3>
+                <p class="text-gray-600 mb-4">You're a warrior. Single motherhood is the hardest thing I've witnessed. Build your village, accept help, and be gentle with yourself...</p>
+                <button onclick="openQuestionModal('relationships3')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My partner doesn't help enough and I'm resentful"</h3>
+                <p class="text-gray-600 mb-4">The mental load is real. He probably doesn't see what needs doing. Clear communication and specific requests help...</p>
+                <button onclick="openQuestionModal('relationships4')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I don't recognize myself anymore"</h3>
+                <p class="text-gray-600 mb-4">Motherhood changes your identity. It's okay to grieve your old self while discovering your new one. Both can exist...</p>
+                <button onclick="openQuestionModal('relationships5')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My friends without kids don't understand"</h3>
+                <p class="text-gray-600 mb-4">They won't fully get it, and that's okay. Find mum friends who do. I drifted from some friends but made new ones...</p>
+                <button onclick="openQuestionModal('relationships6')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I feel guilty for wanting time away from baby"</h3>
+                <p class="text-gray-600 mb-4">You need to refill your cup to pour into others. Time away makes you a better mum, not a bad one. I learned this the hard way...</p>
+                <button onclick="openQuestionModal('relationships7')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My partner is jealous of the baby"</h3>
+                <p class="text-gray-600 mb-4">This happens more than people admit. Your attention shifted dramatically. Include him in care and find couple time...</p>
+                <button onclick="openQuestionModal('relationships8')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"My mother-in-law is overbearing and critical"</h3>
+                <p class="text-gray-600 mb-4">Set boundaries early and firmly. "Thanks for your input, but we're doing it this way." Your baby, your rules...</p>
+                <button onclick="openQuestionModal('relationships9')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm p-6 mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">"I feel like a bad mum when I ask for help"</h3>
+                <p class="text-gray-600 mb-4">Asking for help is the strongest thing you can do. It takes courage to admit you can't do it all. I wish I'd asked sooner...</p>
+                <button onclick="openQuestionModal('relationships10')" class="text-purple-600 font-semibold">Read more →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Full Answer Modal -->
+    <div id="answerModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 id="answerTitle" class="text-2xl font-bold text-gray-800"></h3>
+                        <button onclick="closeAnswerModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                    </div>
+                    <div id="answerContent" class="text-gray-700 leading-relaxed space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lock Modal -->
+    <div id="lockModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full">
+                <div class="p-6">
+                    <div class="text-center mb-6">
+                        <div class="lock-icon text-6xl mb-4">🔒</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Premium Content</h3>
+                        <p class="text-gray-600">Unlock full access to Esther's honest answers and AI chat support</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 rounded-xl p-4 mb-6">
+                        <h4 class="font-bold text-purple-700 mb-3">One-Time Payment: $5</h4>
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <div class="flex items-center"><span class="font-semibold mr-2">WhatsApp:</span> +218916773397</div>
+                            <div class="flex items-center"><span class="font-semibold mr-2">PayPal:</span> Munash1993@outlook.com</div>
+                            <div class="flex items-center"><span class="font-semibold mr-2">Bank:</span> Moniepoint – 5094834921 (Nigeria)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Enter Unlock Password</label>
+                        <input type="password" id="unlockPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter password">
+                        <p class="text-xs text-gray-500 mt-1">Password provided after payment</p>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="unlockSite()" class="flex-1 bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                            Unlock Access
+                        </button>
+                        <button onclick="closeLockModal()" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                            Maybe Later
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Button -->
+    <button id="chatButton" onclick="openChat()" class="fixed bottom-6 right-6 bg-purple-600 text-white w-16 h-16 rounded-full shadow-lg hover:bg-purple-700 transition z-30 flex items-center justify-center text-2xl">
+        💬
+    </button>
+
+    <!-- AI Chat Interface -->
+    <div id="chatInterface" class="fixed bottom-0 right-0 left-0 md:left-auto md:right-6 md:bottom-24 bg-white rounded-t-2xl md:rounded-2xl shadow-2xl h-96 md:w-96 hidden z-40 flex flex-col">
+        <div class="bg-purple-600 text-white p-4 rounded-t-2xl md:rounded-t-2xl flex justify-between items-center">
+            <div>
+                <h4 class="font-bold">Chat with Esther 💜</h4>
+                <p class="text-xs opacity-90">Your supportive mum friend</p>
+            </div>
+            <button onclick="closeChat()" class="text-white text-2xl">×</button>
+        </div>
+        
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <div class="bg-purple-50 rounded-lg p-3 chat-bubble">
+                <p class="text-sm text-gray-700">Hi love! I'm Esther, a 23-year-old mum of 2. I'm here to listen and share what helped me. What's on your mind? 💕</p>
+            </div>
+        </div>
+        
+        <div class="p-4 border-t">
+            <div class="flex space-x-2">
+                <input type="text" id="chatInput" placeholder="Type your question..." class="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm">
+                <button onclick="sendChatMessage()" class="bg-purple-600 text-white px-4 py-2 rounded-full hover:bg-purple-700 transition">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let isUnlocked = false;
+        let lastClickedContent = null;
+        let currentSection = 'newborn';
+
+        // Content data
+        const contentData = {
+            newborn1: {
+                title: "Is it normal that my baby cries all the time?",
+                content: `
+                    <p>Oh love, yes. I remember thinking something was wrong with my firstborn because she cried for what felt like 24/7. Turns out, it's their only way to communicate.</p>
+                    <p><strong>Here's what helped me:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>The 5 S's: Swaddle, Side-stomach position, Shush, Swing, Suck</li>
+                        <li>White noise (my phone on airplane mode worked wonders)</li>
+                        <li>Wearing baby in a carrier - they want to be close to you</li>
+                        <li>Checking the basics: hungry? tired? wet? too hot/cold?</li>
+                    </ul>
+                    <p><strong>When to worry:</strong> If crying is high-pitched, inconsolable for hours, or baby has other symptoms like fever or vomiting. Trust your gut and call the doctor if something feels off.</p>
+                    <p>You're not doing anything wrong. Some babies just cry more than others. This phase will pass, I promise.</p>
+                `
+            },
+            newborn2: {
+                title: "Why does my baby's poop look like mustard seeds?",
+                content: `
+                    <p>I freaked out too! Those weird yellow seedy poops are totally normal for breastfed babies. It's just undigested milk curds.</p>
+                    <p><strong>Normal poop colors:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Yellow/seedy (breastfed) - totally normal</li>
+                        <li>Brown/tan (formula) - totally normal</li>
+                        <li>Green - can be normal or sign of foremilk/hindmilk imbalance</li>
+                    </ul>
+                    <p><strong>Colors to worry about:</strong> White, red (unless you ate something red), or black after the first few days.</p>
+                    <p>Your baby's digestive system is brand new and figuring things out. The seedy texture means they're processing milk properly!</p>
+                `
+            },
+            feeding1: {
+                title: "I'm not producing enough milk - does this mean I'm failing?",
+                content: `
+                    <p>Oh darling, I felt this so deeply. With my first, I barely produced 2oz per session. The guilt ate me alive. But here's the truth: <strong>you are NOT failing.</strong></p>
+                    <p><strong>First, let's check if you really have low supply:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Is baby having 6+ wet diapers after day 5?</li>
+                        <li>Is baby gaining weight (even slowly)?</li>
+                        <li>Does baby seem satisfied after feeds?</li>
+                    </ul>
+                    <p>If yes to these, your supply is likely fine! If not, here are things that helped me:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Power pumping (10 min on, 10 off, 10 on)</li>
+                        <li>Oatmeal, fenugreek tea, lots of water</li>
+                        <li>Skin-to-skin contact</li>
+                        <li>Most importantly: REST and less stress</li>
+                    </ul>
+                    <p><strong>But here's what I wish someone told me:</strong> It's okay to supplement. Fed is best. My mental health improved dramatically when I stopped beating myself up and started combo feeding.</p>
+                    <p>Your worth as a mother is NOT measured in ounces. You're doing amazing.</p>
+                `
+            },
+            feeding2: {
+                title: "My nipples are cracked and bleeding - help!",
+                content: `
+                    <p>I remember crying every time my baby latched. The pain was excruciating. But cracked nipples are common and healable.</p>
+                    <p><strong>Immediate relief:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Pure lanolin cream after EVERY feed</li>
+                        <li>Let milk air dry on nipples (it's healing!)</li>
+                        <li>Use breast shells to prevent friction</li>
+                        <li>Try different feeding positions</li>
+                    </ul>
+                    <p><strong>The root cause is usually a shallow latch.</strong> Baby should have most of the areola in their mouth, not just the nipple. Get a lactation consultant if you can - game changer!</p>
+                    <p><strong>Healing tips:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Start feeds on the less sore side</li>
+                        <li>Break suction with your finger before unlatching</li>
+                        <li>Keep nipples clean and dry</li>
+                        <li>Silver nursing cups worked wonders for me</li>
+                    </ul>
+                    <p>If pain is severe or you see signs of infection (redness, pus, fever), see your doctor. And remember: it's okay to pump and bottle feed while you heal.</p>
+                `
+            },
+            emotional1: {
+                title: "Nobody checks on me anymore - does anyone care about me?",
+                content: `
+                    <p>I felt completely invisible after my first. Everyone wanted baby cuddles, but I was drowning. You're not selfish for feeling this - you're human.</p>
+                    <p><strong>The harsh truth:</strong> People get baby blinders. They're excited about the new life and forget about the person who created it. It's not fair, but it's common.</p>
+                    <p><strong>What helped me:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Be direct:</strong> Text friends: "Hey, I'm struggling. Can you bring coffee and just sit with me?"</li>
+                        <li><strong>Create a check-in system:</strong> Ask your partner to ask "How are YOU doing?" daily</li>
+                        <li><strong>Join mum groups:</strong> Online or local - they GET IT</li>
+                        <li><strong>Therapy:</strong> Postpartum therapy saved my sanity</li>
+                    </ul>
+                    <p><strong>Remember:</strong> Your needs matter. You matter. Asking for attention isn't needy - it's necessary.</p>
+                    <p>I'm checking on you right now: How are you, really? 💕</p>
+                `
+            },
+            emotional2: {
+                title: "I cry for no reason - am I going crazy?",
+                content: `
+                    <p>Those postpartum hormones are NO JOKE. I cried because my toast was too brown. It's normal, but let's talk about what's happening.</p>
+                    <p><strong>Baby blues:</strong> Affects 80% of new mums. Crying, mood swings, anxiety. Peaks day 3-5, resolves by week 2.</p>
+                    <p><strong>Postpartum depression:</strong> More intense, lasts longer, interferes with daily life. Affects 1 in 7 mums.</p>
+                    <p><strong>Signs to watch for:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Crying that doesn't stop or feels out of control</li>
+                        <li>Not enjoying things you used to</li>
+                        <li>Feeling hopeless or worthless</li>
+                        <li>Intrusive thoughts</li>
+                        <li>Not bonding with baby</li>
+                    </ul>
+                    <p><strong>What helped me:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Let yourself cry - it's a release</li>
+                        <li>Tell someone how you're feeling</li>
+                        <li>Get outside for 10 minutes daily</li>
+                        <li>Accept that hormones are wild right now</li>
+                    </ul>
+                    <p><strong>If crying is accompanied by scary thoughts or doesn't improve after 2 weeks, PLEASE talk to your doctor.</strong> There's no shame in needing help.</p>
+                    <p>You are not crazy. You are adjusting to the biggest life change imaginable.</p>
+                `
+            },
+            body1: {
+                title: "I look fat and disgusting - will I ever feel attractive again?",
+                content: `
+                    <p>Oh love, I stood in the mirror and cried for weeks. My body felt alien. But your body just performed a miracle. It needs time.</p>
+                    <p><strong>First, let's reframe:</strong> Your body grew and birthed a human. That's not "fat" - that's power.</p>
+                    <p><strong>What helped me feel better:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Buy clothes that fit NOW:</strong> Not your pre-pregnancy size. Comfort helps confidence.</li>
+                        <li><strong>Focus on function:</strong> My body feeds/protects my baby. That's sexier than any flat stomach.</li>
+                        <li><strong>Gentle movement:</strong> Walking with baby, postpartum yoga (when cleared)</li>
+                        <li><strong>Self-care:</strong> Even 5 minutes for a face mask or painting nails</li>
+                    </ul>
+                    <p><strong>The timeline:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>6-8 weeks: Uterus returns to size</li>
+                        <li>3-6 months: Water weight gone</li>
+                        <li>6-12 months: Body finds new normal</li>
+                        <li>12+ months: If breastfeeding, weight may shift after weaning</li>
+                    </ul>
+                    <p><strong>Most importantly:</strong> Your partner (if you have one) probably doesn't see you the way you see yourself. My husband thought I was beautiful when I felt my worst.</p>
+                    <p>Attractiveness will return, but your worth is not tied to your appearance. You are a mother now - that's a new kind of beautiful.</p>
+                `
+            },
+            relationships1: {
+                title: "My partner wants sex but I'm not ready",
+                content: `
+                    <p>You don't owe anyone your body, ever. I made this mistake and it created resentment. Your body has been through trauma.</p>
+                    <p><strong>Doctors say 6 weeks, but emotionally it can take much longer.</strong> I didn't feel ready until 4 months postpartum.</p>
+                    <p><strong>How to communicate:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Be honest:</strong> "I love you, but my body needs more time. It's not about you."</li>
+                        <li><strong>Offer alternatives:</strong> Cuddling, kissing, non-sexual touch</li>
+                        <li><strong>Explain why:</strong> Pain, exhaustion, hormonal changes, feeling touched out</li>
+                        <li><strong>Give a timeline:</strong> "Can we check in again in 2 weeks?"</li>
+                    </ul>
+                    <p><strong>What helped me:</strong></p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Lots of foreplay and lube (hormones make you dry)</li>
+                        <li>Choosing positions that felt comfortable</li>
+                        <li>Having a glass of wine to relax</li>
+                        <li>Stopping if it hurt and trying again later</li>
+                    </ul>
+                    <p><strong>If your partner pressures you:</strong> That's a red flag. You need support, not pressure. Consider couples counseling.</p>
+                    <p>Your healing matters more than his needs right now. A supportive partner will wait.</p>
+                `
+            }
+        };
+
+        // Section management
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update tab styles
+            document.querySelectorAll('.section-tab').forEach(tab => {
+                tab.classList.remove('active', 'bg-purple-100', 'text-purple-700');
+                tab.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            event.target.classList.add('active', 'bg-purple-100', 'text-purple-700');
+            
+            currentSection = sectionId;
+        }
+
+        // Modal functions
+        function openQuestionModal(contentId) {
+            lastClickedContent = contentId;
+            
+            if (!isUnlocked) {
+                openLockModal();
+                return;
+            }
+            
+            const content = contentData[contentId];
+            if (!content) {
+                // Default content for questions not in the data object
+                document.getElementById('answerTitle').textContent = 'Premium Content';
+                document.getElementById('answerContent').innerHTML = `
+                    <p>This is premium content that would contain Esther's detailed, heartfelt advice on this topic.</p>
+                    <p>As a premium member, you have access to all of Esther's honest, non-judgmental guidance based on her real experiences as a young mum of 2.</p>
+                `;
+            } else {
+                document.getElementById('answerTitle').textContent = content.title;
+                document.getElementById('answerContent').innerHTML = content.content;
+            }
+            
+            document.getElementById('answerModal').classList.remove('hidden');
+        }
+
+        function closeAnswerModal() {
+            document.getElementById('answerModal').classList.add('hidden');
+        }
+
+        function openLockModal() {
+            document.getElementById('lockModal').classList.remove('hidden');
+        }
+
+        function closeLockModal() {
+            document.getElementById('lockModal').classList.add('hidden');
+            document.getElementById('unlockPassword').value = '';
+        }
+
+        function unlockSite() {
+            const password = document.getElementById('unlockPassword').value;
+            
+            if (password === 'DurAzah') {
+                isUnlocked = true;
+                closeLockModal();
+                
+                // Update premium status
+                document.getElementById('premiumStatus').textContent = '✓ Unlocked';
+                document.getElementById('premiumStatus').classList.remove('premium-badge');
+                document.getElementById('premiumStatus').classList.add('bg-green-100', 'text-green-700');
+                
+                // Open the content that was clicked
+                if (lastClickedContent) {
+                    openQuestionModal(lastClickedContent);
+                }
+                
+                // Show success message
+                showNotification('🎉 Welcome to MumSpace Premium! You now have full access to all content and AI chat.');
+            } else {
+                showNotification('❌ Incorrect password. Please check your payment confirmation email.', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Chat functions
+        function openChat() {
+            if (!isUnlocked) {
+                lastClickedContent = 'chat';
+                openLockModal();
+                return;
+            }
+            
+            document.getElementById('chatInterface').classList.remove('hidden');
+            document.getElementById('chatButton').classList.add('hidden');
+        }
+
+        function closeChat() {
+            document.getElementById('chatInterface').classList.add('hidden');
+            document.getElementById('chatButton').classList.remove('hidden');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `
+                    <div class="bg-purple-600 text-white rounded-lg p-3 chat-bubble max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                `;
+            } else {
+                messageDiv.className = 'flex justify-start';
+                messageDiv.innerHTML = `
+                    <div class="bg-gray-100 text-gray-700 rounded-lg p-3 chat-bubble max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const responses = [
+                "I totally get that feeling. When I went through something similar, what helped me was taking it one day at a time. You're doing amazing! 💕",
+                "Oh love, that's so tough. I remember feeling exactly the same way. Have you tried talking to your partner about how you're feeling?",
+                "You're not alone in this. So many mums feel the same way but are afraid to say it out loud. Your feelings are valid.",
+                "That sounds really overwhelming. Remember, it's okay to not be okay. Have you considered reaching out to your doctor or a therapist?",
+                "I wish I could give you a big hug right now. Motherhood is so hard, and you're doing the best you can. That's enough.",
+                "Have you tried any self-care lately? Even 5 minutes with a cup of tea can help. You can't pour from an empty cup, mum.",
+                "Your baby is lucky to have a mum who cares so much. The fact that you're worried about this shows how much you love them.",
+                "This is such a common struggle. My mum friends and I talk about this all the time. It's normal to feel this way.",
+                "Be gentle with yourself, love. Your body and mind are still healing. Give yourself grace during this season.",
+                "Is there someone you trust who could help you with this? Sometimes we need to ask for support, and that's a sign of strength."
+            ];
+            
+            // Simple keyword matching for more relevant responses
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('milk') || lowerMessage.includes('feeding')) {
+                return "Feeding struggles are so real. Whether you're breastfeeding, formula feeding, or both - fed is best. With my first, I barely produced enough and felt like a failure. But looking back, I was too hard on myself. Your baby is fed, and that's what matters. 💕";
+            }
+            
+            if (lowerMessage.includes('sleep') || lowerMessage.includes('tired')) {
+                return "The exhaustion is absolutely brutal. I remember falling asleep while pumping at 3am. It does get better, I promise. Around 3-4 months, things start to improve. Until then, sleep when baby sleeps (I know, everyone says that, but it's true), and accept help from anyone who offers. You can't do this alone. 💤";
+            }
+            
+            if (lowerMessage.includes('partner') || lowerMessage.includes('husband') || lowerMessage.includes('relationship')) {
+                return "Relationships are so hard after baby. My partner and I fought constantly for the first 6 months. What helped us was scheduling weekly check-ins where we could talk openly without judgment. And honestly? Counseling saved our relationship. It's not a sign of failure - it's a sign you care enough to work on it. 💑";
+            }
+            
+            if (lowerMessage.includes('cry') || lowerMessage.includes('sad') || lowerMessage.includes('depress')) {
+                return "Those postpartum emotions are no joke. I cried daily for weeks. Sometimes hormones, sometimes exhaustion, sometimes just the overwhelming responsibility. Please don't suffer in silence. Talk to your doctor, your partner, your mum friends. You deserve support. And if you need medication, that's okay too - it saved me. 💙";
+            }
+            
+            if (lowerMessage.includes('body') || lowerMessage.includes('weight') || lowerMessage.includes('look')) {
+                return "I stood in the mirror and cried about my body for weeks. But here's what I wish someone told me: your body just performed a miracle. It needs time to heal. Focus on what your body CAN do right now - it keeps you and your baby alive. That's pretty amazing. The rest can wait. 🌸";
+            }
+            
+            // Return random response if no keywords match
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Enter key for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Enter key for password
+        document.getElementById('unlockPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unlockSite();
+            }
+        });
+
+        // Close modals on backdrop click
+        document.getElementById('answerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAnswerModal();
+            }
+        });
+
+        document.getElementById('lockModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLockModal();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('MumSpace loaded. Premium password: DurAzah');
+        });
+    </script>
+</body>
+</html>
